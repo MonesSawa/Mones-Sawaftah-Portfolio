@@ -218,6 +218,14 @@ button.btn{font:inherit;font-weight:600;background:none;cursor:pointer}
 .thumbs button:hover{opacity:.85}
 .thumbs button[aria-pressed="true"]{opacity:1;border-color:var(--arc)}
 .thumbs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* phone gallery: whole portrait screenshots, beside the text when there is room */
+.phone .gal{width:100%;max-width:320px;margin-inline:auto}
+.phone .shot.real{aspect-ratio:9/16;background:#1E5ED4}
+.phone .thumbs{grid-template-columns:repeat(5,1fr);gap:8px}
+.phone .thumbs button{aspect-ratio:9/16;background:#1E5ED4}
+.phone .pd{grid-template-columns:1fr;gap:12px}
+.phone .facts li{margin:10px 0}
+@media (min-width:1200px){.pp.phone{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:clamp(28px,3vw,48px);align-items:start}.phone .gal{max-width:none;margin:0}}
 /* web & mobile: text-only panels, no media */
 .pp.txt{background:none;border:2px solid var(--line)}
 .ptop{display:flex;align-items:center;gap:14px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px dashed var(--line)}
@@ -260,9 +268,10 @@ h2,h3,.hero h1,.contact h2,.contact a.big,.plist i,.role,.eyebrow{font-weight:40
         <li data-k="game" data-skills="unity,csharp,vr"><button role="tab" aria-selected="true" aria-controls="pp0"><i>01</i><span><b>VR Driving Simulator</b><small>Game · Unity</small></span><em>Featured</em></button></li>
         <li data-k="game" data-skills="unity,csharp"><button role="tab" aria-selected="false" aria-controls="pp1"><i>02</i><span><b>Survivors-like Roguelite</b><small>Game · Unity</small></span><em class="q">In dev</em></button></li>
         <li class="lsep" data-k="web" role="presentation" aria-hidden="true">Web &amp; mobile</li>
-        <li data-k="web" data-skills="javascript,node"><button role="tab" aria-selected="false" aria-controls="pp2"><i>03</i><span><b>3 Card Blackjack</b><small>Web · Browser game</small></span><em>Live</em></button></li>
-        <li data-k="web" data-skills="vue,javascript,mongodb"><button role="tab" aria-selected="false" aria-controls="pp3"><i>04</i><span><b>Course Marketplace</b><small>Web · Vue.js</small></span><em class="q">Rebuilding</em></button></li>
-        <li data-k="web" data-skills="flutter,javascript"><button role="tab" aria-selected="false" aria-controls="pp4"><i>05</i><span><b>Delivery App</b><small>Mobile · Flutter</small></span></button></li>
+        <li data-k="web" data-skills="reactnative,typescript"><button role="tab" aria-selected="false" aria-controls="pp2"><i>03</i><span><b>Fit 4 U</b><small>Mobile · React Native</small></span><em class="q">In testing</em></button></li>
+        <li data-k="web" data-skills="javascript,node"><button role="tab" aria-selected="false" aria-controls="pp3"><i>04</i><span><b>3 Card Blackjack</b><small>Web · Browser game</small></span><em>Live</em></button></li>
+        <li data-k="web" data-skills="vue,javascript,mongodb"><button role="tab" aria-selected="false" aria-controls="pp4"><i>05</i><span><b>Course Marketplace</b><small>Web · Vue.js</small></span><em class="q">Rebuilding</em></button></li>
+        <li data-k="web" data-skills="flutter,javascript"><button role="tab" aria-selected="false" aria-controls="pp5"><i>06</i><span><b>Delivery App</b><small>Mobile · Flutter</small></span></button></li>
       </ul>
       <div>
         <article class="pp on" id="pp0" role="tabpanel">
@@ -285,18 +294,33 @@ h2,h3,.hero h1,.contact h2,.contact a.big,.plist i,.role,.eyebrow{font-weight:40
           <div><ul class="facts"><li>Auto-attacking sword aimed with the mouse, with critical hits, knockback and life steal</li><li>Each level-up offers three random augments with a reroll; every second level unlocks an ability such as Fire Ball</li><li>Enemy types defined as data assets and spawned off-screen, with status effects like burn and a survival timer</li></ul>
           <p class="req">Screenshots and a playable build will be added as the art comes in.</p></div></div>
         </article>
-        <article class="pp txt" id="pp2" role="tabpanel" hidden>
+        <article class="pp phone" id="pp2" role="tabpanel" hidden>
+          <div class="gal">
+            <div class="shot real"><img src="images/fit4u-home.webp" alt="Home screen showing the next workout, calories left today and the week's progress" width="810" height="1440" loading="lazy"></div>
+            <div class="thumbs" role="group" aria-label="Screenshots">
+              <button type="button" aria-pressed="true" data-src="images/fit4u-home.webp" data-alt="Home screen showing the next workout, calories left today and the week's progress"><img src="images/fit4u-home.webp" alt="" loading="lazy"><span class="sr">Screenshot 1: home</span></button>
+              <button type="button" aria-pressed="false" data-src="images/fit4u-workout.webp" data-alt="Workout screen logging bench press sets next to last time's numbers, with a rest timer"><img src="images/fit4u-workout.webp" alt="" loading="lazy"><span class="sr">Screenshot 2: logging a workout</span></button>
+              <button type="button" aria-pressed="false" data-src="images/fit4u-recovery.webp" data-alt="Muscle recovery map, front and back, colour-coded from needs rest to recovered"><img src="images/fit4u-recovery.webp" alt="" loading="lazy"><span class="sr">Screenshot 3: muscle recovery</span></button>
+              <button type="button" aria-pressed="false" data-src="images/fit4u-food.webp" data-alt="Food log showing calories and macros left, with photo, barcode and recipe buttons"><img src="images/fit4u-food.webp" alt="" loading="lazy"><span class="sr">Screenshot 4: food log</span></button>
+              <button type="button" aria-pressed="false" data-src="images/fit4u-progress.webp" data-alt="Progress screen with an overall strength chart and the biggest gains by exercise"><img src="images/fit4u-progress.webp" alt="" loading="lazy"><span class="sr">Screenshot 5: progress</span></button>
+            </div>
+          </div>
+          <div class="pd"><div><h3>Fit 4 U</h3><ul class="tags"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Zustand</li><li>Reanimated</li><li>REST APIs</li></ul><p>An Android-first app that brings workout and food tracking together. There's no account to create: workouts, food log and body stats are stored on the phone.</p></div>
+          <div><ul class="facts"><li>Logs each set beside last time's numbers, with routines, strength ranks, progress charts and a muscle recovery map</li><li>Finds food by search or barcode through the Open Food Facts REST API</li><li>Estimates meals from a photo through a small Cloudflare Worker API, which keeps the AI key off the phone</li><li>Reads steps, heart rate and weight from Health Connect, and sends workouts back</li><li>Includes about 870 exercises with photos, from the public-domain free-exercise-db</li><li>Covered by 61 Jest test files and Maestro end-to-end flows; GitHub Actions runs type checks, lint and tests on every push to main</li></ul>
+          <p class="req">Designed and directed by me, built with AI-assisted development.<br>In private testing. Play Store release planned.</p></div></div>
+        </article>
+        <article class="pp txt" id="pp3" role="tabpanel" hidden>
           <div class="ptop"><span class="glyph" aria-hidden="true">&#9824;</span><span class="kind">Browser game</span><span class="badge">Playable</span></div>
           <div class="pd"><div><h3>3 Card Blackjack</h3><ul class="tags"><li>JavaScript</li><li>Node.js</li><li>HTML</li><li>CSS</li></ul><p>A quick twist on blackjack I built to keep my fundamentals sharp: every hand is capped at three cards, so each hit counts.</p></div>
           <div><ul class="facts"><li>Real shuffled 52-card deck, so no card ever repeats in a round</li><li>Aces count 11 or 1; the dealer draws a third card below 15, then reacts to the result</li><li>Built with a Node.js game server; the playable version runs the same rules in the browser</li></ul>
           <div class="pbs"><a class="pb" href="https://monessawa.github.io/3CardBlackjack/" target="_blank" rel="noopener">Play it live &#8599;</a><a class="pb s" href="https://github.com/MonesSawa/3CardBlackJack-W-Node.js" target="_blank" rel="noopener">Code</a></div></div></div>
         </article>
-        <article class="pp txt" id="pp3" role="tabpanel" hidden>
+        <article class="pp txt" id="pp4" role="tabpanel" hidden>
           <div class="ptop"><span class="glyph" aria-hidden="true">&lt;/&gt;</span><span class="kind">Web application</span><span class="badge">Being rebuilt</span></div>
           <div class="pd"><div><h3>Course Marketplace</h3><ul class="tags"><li>Vue.js</li><li>JavaScript</li><li>MongoDB</li></ul><p>A course store with search, filtering, a cart and a simulated checkout, backed by a MongoDB catalogue.</p></div>
           <div><ul class="facts"><li>Search and filtering across the course catalogue</li><li>Cart and checkout simulation</li><li>Course data stored and managed in MongoDB</li></ul></div></div>
         </article>
-        <article class="pp txt" id="pp4" role="tabpanel" hidden>
+        <article class="pp txt" id="pp5" role="tabpanel" hidden>
           <div class="ptop"><span class="glyph" aria-hidden="true">{ }</span><span class="kind">Mobile app · Internship</span></div>
           <div class="pd"><div><h3>Delivery App</h3><ul class="tags"><li>Flutter</li><li>JavaScript</li></ul><p>Front-end screens and UI components for a delivery app, built during my internship at TC Enterprise.</p></div>
           <div><ul class="facts"><li>Built the front-end functionality and UI components</li><li>Worked with the team to lay the app's foundation</li></ul></div></div>
@@ -314,7 +338,7 @@ h2,h3,.hero h1,.contact h2,.contact a.big,.plist i,.role,.eyebrow{font-weight:40
         <p class="story">I studied Information Technology at Middlesex University Dubai, and today I troubleshoot healthcare software and train doctors, nurses and clinic staff to use it. Building websites and games keeps my technical skills sharp, and games are still the closest thing to magic I know how to build.</p>
         <h3 class="mini">Skills <small>Tap one to see where I've used it</small></h3>
         <div class="skills" id="skills">
-          <button class="chip" aria-pressed="false" data-s="support">Technical support</button><button class="chip" aria-pressed="false" data-s="troubleshooting">Troubleshooting</button><button class="chip" aria-pressed="false" data-s="training">User training</button><button class="chip" aria-pressed="false" data-s="unity">Unity</button><button class="chip" aria-pressed="false" data-s="csharp">C#</button><button class="chip" aria-pressed="false" data-s="cpp">C++</button><button class="chip" aria-pressed="false" data-s="vr">VR</button><button class="chip" aria-pressed="false" data-s="javascript">JavaScript</button><button class="chip" aria-pressed="false" data-s="node">Node.js</button><button class="chip" aria-pressed="false" data-s="vue">Vue.js</button><button class="chip" aria-pressed="false" data-s="flutter">Flutter</button><button class="chip" aria-pressed="false" data-s="mongodb">MongoDB</button><button class="chip" aria-pressed="false" data-s="sql">SQL</button><button class="chip" aria-pressed="false" data-s="git">Git</button>
+          <button class="chip" aria-pressed="false" data-s="support">Technical support</button><button class="chip" aria-pressed="false" data-s="troubleshooting">Troubleshooting</button><button class="chip" aria-pressed="false" data-s="training">User training</button><button class="chip" aria-pressed="false" data-s="unity">Unity</button><button class="chip" aria-pressed="false" data-s="csharp">C#</button><button class="chip" aria-pressed="false" data-s="cpp">C++</button><button class="chip" aria-pressed="false" data-s="vr">VR</button><button class="chip" aria-pressed="false" data-s="javascript">JavaScript</button><button class="chip" aria-pressed="false" data-s="typescript">TypeScript</button><button class="chip" aria-pressed="false" data-s="reactnative">React Native</button><button class="chip" aria-pressed="false" data-s="node">Node.js</button><button class="chip" aria-pressed="false" data-s="vue">Vue.js</button><button class="chip" aria-pressed="false" data-s="flutter">Flutter</button><button class="chip" aria-pressed="false" data-s="mongodb">MongoDB</button><button class="chip" aria-pressed="false" data-s="sql">SQL</button><button class="chip" aria-pressed="false" data-s="git">Git</button>
         </div>
         <p class="readout" id="readout" aria-live="polite">Pick a skill to highlight the projects and roles where I used it.</p>
       </div>
