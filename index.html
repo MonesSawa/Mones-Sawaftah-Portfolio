@@ -143,7 +143,7 @@ body.shake>header,body.shake>main,body.shake>footer{animation:shake .6s linear}
 .embers i{position:absolute;bottom:-12px;border-radius:50%;background:#FFB340;box-shadow:0 0 8px 2px #FF6A1A;opacity:0;animation:ember 6s linear infinite}
 @keyframes ember{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}100%{transform:translate(var(--sx),-105vh);opacity:0}}
 @media (prefers-reduced-motion:reduce){.embers,.fireball,.cracks,.flash{display:none}body.shake>*{animation:none!important}.moon{animation:none!important}}
-@media (prefers-reduced-motion:reduce){.stars i,.rune{animation:none}.btn:hover,.moon:hover{transform:none}html{scroll-behavior:auto}*{transition:none!important}.burst,.ring{display:none}}
+@media (prefers-reduced-motion:reduce){.stars i,.rune{animation:none!important}.btn:hover,.moon:hover{transform:none}html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.burst,.ring{display:none}}
 
 /* v4 */
 [hidden]{display:none!important}
@@ -270,8 +270,7 @@ h2,h3,.hero h1,.contact h2,.contact a.big,.plist i,.role,.eyebrow{font-weight:40
         <li class="lsep" data-k="web" role="presentation" aria-hidden="true">Web &amp; mobile</li>
         <li data-k="web" data-skills="reactnative,typescript"><button role="tab" aria-selected="false" aria-controls="pp2"><i>03</i><span><b>Fit 4 U</b><small>Mobile · React Native</small></span><em class="q">In testing</em></button></li>
         <li data-k="web" data-skills="javascript,node"><button role="tab" aria-selected="false" aria-controls="pp3"><i>04</i><span><b>3 Card Blackjack</b><small>Web · Browser game</small></span><em>Live</em></button></li>
-        <li data-k="web" data-skills="vue,javascript,mongodb"><button role="tab" aria-selected="false" aria-controls="pp4"><i>05</i><span><b>Course Marketplace</b><small>Web · Vue.js</small></span><em class="q">Rebuilding</em></button></li>
-        <li data-k="web" data-skills="flutter,javascript"><button role="tab" aria-selected="false" aria-controls="pp5"><i>06</i><span><b>Delivery App</b><small>Mobile · Flutter</small></span></button></li>
+        <li data-k="web" data-skills="flutter,javascript"><button role="tab" aria-selected="false" aria-controls="pp4"><i>05</i><span><b>Delivery App</b><small>Mobile · Flutter</small></span></button></li>
       </ul>
       <div>
         <article class="pp on" id="pp0" role="tabpanel">
@@ -316,11 +315,6 @@ h2,h3,.hero h1,.contact h2,.contact a.big,.plist i,.role,.eyebrow{font-weight:40
           <div class="pbs"><a class="pb" href="https://monessawa.github.io/3CardBlackjack/" target="_blank" rel="noopener">Play it live &#8599;</a><a class="pb s" href="https://github.com/MonesSawa/3CardBlackJack-W-Node.js" target="_blank" rel="noopener">Code</a></div></div></div>
         </article>
         <article class="pp txt" id="pp4" role="tabpanel" hidden>
-          <div class="ptop"><span class="glyph" aria-hidden="true">&lt;/&gt;</span><span class="kind">Web application</span><span class="badge">Being rebuilt</span></div>
-          <div class="pd"><div><h3>Course Marketplace</h3><ul class="tags"><li>Vue.js</li><li>JavaScript</li><li>MongoDB</li></ul><p>A course store with search, filtering, a cart and a simulated checkout, backed by a MongoDB catalogue.</p></div>
-          <div><ul class="facts"><li>Search and filtering across the course catalogue</li><li>Cart and checkout simulation</li><li>Course data stored and managed in MongoDB</li></ul></div></div>
-        </article>
-        <article class="pp txt" id="pp5" role="tabpanel" hidden>
           <div class="ptop"><span class="glyph" aria-hidden="true">{ }</span><span class="kind">Mobile app · Internship</span></div>
           <div class="pd"><div><h3>Delivery App</h3><ul class="tags"><li>Flutter</li><li>JavaScript</li></ul><p>Front-end screens and UI components for a delivery app, built during my internship at TC Enterprise.</p></div>
           <div><ul class="facts"><li>Built the front-end functionality and UI components</li><li>Worked with the team to lay the app's foundation</li></ul></div></div>
